@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commitbeat"
+version = "0.1.0"
+description = "Scan repo change severity and recommend commit message prefixes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+commitbeat = "commitbeat.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["commitbeat*"]
+
+[tool.setuptools.package-data]
+commitbeat = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
